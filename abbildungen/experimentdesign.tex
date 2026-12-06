@@ -1,0 +1,29 @@
+% Quelle der Abbildung 4.1 (TikZ). Neu erzeugen mit: pdflatex experimentdesign.tex
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}\usepackage{amsmath}
+\usepackage{xcolor}\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=18mm, text width=38mm, font=\small},
+      chr/.style={box, fill=teal!12},
+      alg/.style={box, fill=orange!15},
+      pool/.style={box, fill=gray!12, text width=30mm},
+      arr/.style={-{Stealth[length=2.2mm]}, thick}
+    ]
+    \node[box, text width=40mm] (rand) at (0,0.6) {Teilnehmende\\ $\rightarrow$ randomisierte Zuweisung};
+    \node[chr]  (chr)  at (-4.6,-2.6) {\textbf{CHR}\\ chronologisch, nur Follows,\\ explizites Feed-Ende};
+    \node[alg]  (alg)  at ( 4.6,-2.6) {\textbf{ALG}\\ Ranking nach Interaktions-\\wahrscheinlichkeit, endlos};
+    \node[pool] (pool) at (0,-2.6) {Identischer Content-Pool\\ \& identische Oberfläche};
+    \node[box]  (mchr) at (-4.6,-5.2) {Messung (prä/post):\\ Autonomie, PANAS, SMDS\\ + Nutzungs-Logging};
+    \node[box]  (malg) at ( 4.6,-5.2) {Messung (prä/post):\\ Autonomie, PANAS, SMDS\\ + Nutzungs-Logging};
+    \draw[arr] (rand.south) -- ++(0,-0.5) -| (chr.north);
+    \draw[arr] (rand.south) -- ++(0,-0.5) -| (alg.north);
+    \draw[arr, dashed] (pool.west) -- (chr.east);
+    \draw[arr, dashed] (pool.east) -- (alg.west);
+    \draw[arr] (chr) -- (mchr);
+    \draw[arr] (alg) -- (malg);
+    \node[font=\small\itshape, align=center] at (0,-5.2) {Vergleich\\ CHR vs.\ ALG};
+    \draw[arr, <->, gray] (mchr.east) -- ++(1.0,0);
+    \draw[arr, <->, gray] (malg.west) -- ++(-1.0,0);
+  \end{tikzpicture}
+\end{document}

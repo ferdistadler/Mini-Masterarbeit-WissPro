@@ -1,0 +1,109 @@
+% ============================================================
+%  Mini-Masterarbeit – Wissenschaftliches Projekt (WS 26/27)
+%  Ferdinand Stadler, TH Brandenburg
+%  Compiler (Overleaf): pdfLaTeX  |  Literatur: biblatex + Biber (APA)
+% ============================================================
+\documentclass[
+  12pt,
+  a4paper,
+  oneside,
+  parskip=half,        % Absatzabstand statt Einzug
+  toc=bibliography,    % Literaturverzeichnis im Inhaltsverzeichnis
+  listof=totoc,
+  headings=normal
+]{scrreprt}
+
+% ---------- Sprache & Schrift ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,ngerman]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[autostyle=true,german=quotes]{csquotes}
+
+% ---------- Layout ----------
+\usepackage[top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry}
+\usepackage[onehalfspacing]{setspace}
+\usepackage{scrlayer-scrpage}
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\ihead{\leftmark}
+\ofoot*{\pagemark}
+
+% ---------- Tabellen, Abbildungen, Mathe ----------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+% ---------- Literatur (APA 7) ----------
+\usepackage[backend=biber,style=apa]{biblatex}
+\addbibresource{literatur.bib}
+
+% ---------- Links ----------
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Arbeitsnotizen (vor der Abgabe auf \notesfalse setzen) ----------
+\newif\ifnotes
+\notestrue
+\newcommand{\todo}[1]{\ifnotes\par{\parfillskip=0pt\noindent\fcolorbox{orange!70!black}{orange!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{TODO:} #1}}\par}\fi}
+
+% ---------- Metadaten ----------
+\newcommand{\arbeitstitel}{Algorithmusfreie soziale Medien}
+\newcommand{\arbeitsuntertitel}{Wie die Kurationslogik des Feeds wahrgenommene Autonomie und Nutzungsverhalten beeinflusst}
+
+\begin{document}
+
+% ================= Titelseite =================
+\begin{titlepage}
+  \centering
+  {\large Technische Hochschule Brandenburg\\ Fachbereich Informatik und Medien\par}
+  \vspace{2.5cm}
+  {\LARGE\bfseries \arbeitstitel\par}
+  \vspace{0.6cm}
+  {\Large \arbeitsuntertitel\par}
+  \vspace{2cm}
+  {\large Mini-Masterarbeit im Modul\\ \textit{Wissenschaftliches Projekt}\par}
+  \vfill
+  \begin{tabular}{ll}
+    Vorgelegt von: & Ferdinand Stadler \\
+    Matrikelnummer: & 20237632 \\
+    Studiengang: & M.\,Sc. Medieninformatik \\
+    Semester: & Wintersemester 2026/27 \\
+    Betreuer: & Prof.~[NAME] \\
+    Abgabedatum: & [DATUM] \\
+  \end{tabular}
+\end{titlepage}
+
+% ================= Vorspann =================
+\pagenumbering{Roman}
+\input{kapitel/00_abstract}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+% ================= Hauptteil =================
+\input{kapitel/01_einleitung}
+\input{kapitel/02_theorie}
+\input{kapitel/03_gestaltungsprinzipien}
+\input{kapitel/04_konzeption}
+\input{kapitel/05_methodik}
+\input{kapitel/06_ergebnisse}
+\input{kapitel/07_diskussion}
+\input{kapitel/08_schluss}
+
+% ================= Literatur & Anhang =================
+\printbibliography[title={Literaturverzeichnis}]
+
+\appendix
+\input{kapitel/09_anhang}
+
+\end{document}

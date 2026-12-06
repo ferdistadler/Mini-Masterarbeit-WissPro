@@ -1,0 +1,58 @@
+\chapter{Empirische Untersuchung}
+\label{ch:methodik}
+
+% ------------------------------------------------------------
+\section{Untersuchungsdesign}
+\label{sec:design}
+
+Der naheliegende Ansatz, zwei vollständig getrennte Plattformen zu bauen und zwei Testgruppen zu vergleichen, wird bewusst verworfen. Unterschiedliche Inhalte, Nutzerbasen und Neuheitseffekte ließen sich kaum vom eigentlich interessierenden Effekt der Kurationslogik trennen. Die Umsetzung als ein Prototyp mit zwei Varianten kontrolliert diese Störvariablen und erhöht die interne Validität.
+
+Geplant ist ein Feldexperiment über zwei bis drei Wochen realer Alltagsnutzung. Es wird einer einmaligen Laborerhebung vorgezogen, weil sich ein verändertes Kontrollempfinden oder eine veränderte Nutzungsfrequenz vermutlich erst nach wiederholter Nutzung einstellt. Die Teilnehmenden werden randomisiert einer der beiden Bedingungen zugewiesen (Between-Subjects). Bei ausreichender Stichprobengröße ist alternativ ein Cross-over-Design möglich, in dem alle Teilnehmenden beide Bedingungen in gegenläufiger Reihenfolge durchlaufen.
+
+\todo{Entscheidung Between-Subjects vs.\ Cross-over treffen und begründen. Stichprobengröße per Poweranalyse (z.\,B. G*Power) herleiten.}
+
+% ------------------------------------------------------------
+\section{Stichprobe und Durchführung}
+\label{sec:stichprobe}
+
+\todo{Zielgruppe, Rekrutierung, Ein- und Ausschlusskriterien, Ablauf (Prä-Befragung $\rightarrow$ Nutzungsphase $\rightarrow$ Post-Befragung), Einwilligung und Ethik beschreiben.}
+
+% ------------------------------------------------------------
+\section{Erhebungsinstrumente}
+\label{sec:instrumente}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Erhebungsinstrumente und zugeordnete Hypothesen}
+  \label{tab:instrumente}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X l l@{}}
+    \toprule
+    \textbf{Konstrukt} & \textbf{Instrument} & \textbf{Zeitpunkt} & \textbf{Hyp.} \\
+    \midrule
+    Wahrgenommene Autonomie & Kurzskala im Sinne der SDT \parencite{ryan2000} & prä/post & A \\
+    Problematische Nutzung & SMDS \parencite{vandeneijnden2016} & prä/post & B \\
+    Nutzungsverhalten & Server-Logging: Sitzungsanzahl, -dauer, Zeitpunkte & laufend & B \\
+    Affekt & PANAS \parencite{watson1988} & prä/post & C \\
+    Inhaltszufriedenheit & [Eigene Items oder etablierte Skala] & post & D \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\todo{Konkrete Autonomie-Skala auswählen und zitieren (Itemanzahl, Antwortformat, Reliabilität). Deutsche Versionen von PANAS und SMDS angeben.}
+
+% ------------------------------------------------------------
+\section{Datengrundlage im Rahmen der Mini-Masterarbeit}
+\label{sec:daten}
+
+Eine reale Nutzungsphase von zwei bis drei Wochen samt Rekrutierung ist im Zeitrahmen des Moduls nicht durchführbar. In Absprache mit dem Betreuer wird das Experiment daher vollständig geplant, die Datenerhebung jedoch \emph{transparent simuliert}. Die simulierten Daten werden mit einem dokumentierten Skript erzeugt, das plausible Verteilungen, Stichprobengrößen und Effektstärken aus der Literatur zugrunde legt. Die Auswertung (Kapitel~\ref{ch:ergebnisse}) demonstriert damit das Analyseverfahren, liefert aber keinen empirischen Beleg für oder gegen die Hypothesen.
+
+\todo{Mit dem Betreuer abstimmen. Simulationsparameter (n, Mittelwerte, Streuungen, angenommene Effektstärken) begründen und das Skript im Anhang ablegen.}
+
+% ------------------------------------------------------------
+\section{Baseline und Auswertungsverfahren}
+\label{sec:auswertung}
+
+Als Baseline dient die algorithmische Bedingung (ALG), da sie dem heutigen Standard großer Plattformen entspricht. Die Auswertung erfolgt deskriptiv und inferenzstatistisch: Für die Hypothesen A--C werden je nach Verteilung $t$-Tests oder Mann-Whitney-U-Tests verwendet (bei Prä-/Post-Messung bzw.\ Cross-over-Design entsprechende Varianzanalysen). Für Hypothese D wird ein Äquivalenztest eingesetzt. Das Signifikanzniveau beträgt $\alpha = 0{,}05$; zusätzlich werden Effektstärken berichtet.
+
+\todo{Umgang mit multiplem Testen (z.\,B. Bonferroni-Holm) festlegen.}

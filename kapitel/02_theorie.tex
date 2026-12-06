@@ -1,0 +1,56 @@
+\chapter{Theoretischer Rahmen und Forschungsstand}
+\label{ch:theorie}
+
+% ------------------------------------------------------------
+\section{Von der Chronologie zum Algorithmus: Entwicklung kuratierter Feeds}
+\label{sec:entwicklung}
+
+In der Frühphase sozialer Medien folgte die Darstellung von Inhalten einer strikten zeitlichen Abfolge. Einen Meilenstein markierte die Einführung des Facebook News Feed im Jahr 2006; bei Twitter blieb die rein chronologische Timeline bis Anfang 2015 Standard \parencite{lischka2017,makarin2025}. Mit dem stark wachsenden Datenaufkommen und der daraus folgenden Informationsüberlastung wurden diese ungefilterten Zeitsequenzen zunehmend durch algorithmische Ranking-Systeme ersetzt, die Inhalte nach prognostizierter Interaktionswahrscheinlichkeit priorisieren \parencite{calderon2026}.
+
+Aus Sicht der Plattformbetreiber löst das Ranking zwei Probleme zugleich: Es reduziert die wahrgenommene Überlastung, und es erhöht die Verweildauer, an die das werbebasierte Erlösmodell gekoppelt ist. Für die Nutzenden verschiebt sich dadurch die Kontrolle darüber, was sie sehen: Nicht mehr die eigene Auswahl von Follow-Beziehungen, sondern ein Modell des eigenen Verhaltens bestimmt den Feed.
+
+\todo{Mit Primärquellen absichern (z.\,B. offizielle Ankündigungen von Facebook/Twitter, wissenschaftliche Arbeiten zu Ranking-Systemen). Die Adlibrary-Quelle nur ergänzend oder gar nicht verwenden.}
+
+% ------------------------------------------------------------
+\section{Psychologische Wirkmechanismen}
+\label{sec:mechanismen}
+
+\paragraph{Operante Konditionierung.}
+Nach der Lerntheorie von \textcite{skinner2014} werden Verhaltensweisen durch ihre Konsequenzen verstärkt. Besonders stabil sind Verhaltensmuster, die durch \emph{variable}, also unvorhersehbare, Belohnungen aufrechterhalten werden. Mechanismen wie \enquote{Pull-to-Refresh} mit ungewissem Ladeergebnis bilden genau diesen Verstärkungsplan nach und begünstigen habitualisierte Nutzung.
+
+\paragraph{Aufmerk\-samkeits\-ökonomie.}
+Werbebasierte Plattformen verkaufen die Aufmerk\-samkeit ihrer Nutzenden. Der Ertrag ist damit an die Maximierung der Verweildauer (\emph{Time-on-Platform}) gekoppelt \parencite{jackson2025}. Daraus ergibt sich ein struktureller Anreiz, Produktentscheidungen auf Bindung statt auf das Wohlbefinden der Nutzenden auszurichten.
+
+\paragraph{Persuasive Design und Dark Patterns.}
+Elemente wie Infinite Scroll, Autoplay und Push-Benachrichtigungen entfernen natürliche Haltepunkte und unterlaufen damit bewusste Entscheidungen, die Nutzung zu beenden \parencite{vzbv2025}. Der algorithmische Feed verstärkt diese Wirkung, weil er nie \enquote{zu Ende} ist und stets neue, auf Interaktion optimierte Inhalte nachliefert.
+
+\paragraph{Soziale Vergleichsprozesse.}
+Algorithmisch verstärkte \enquote{Highlight Reels} begünstigen Aufwärtsvergleiche mit anderen, die das subjektive Wohlbefinden beeinträchtigen können.
+
+\todo{Für soziale Vergleichsprozesse eine Quelle ergänzen (z.\,B. Festinger 1954 als Ursprung der Theorie und eine aktuelle Studie zu Social Media).}
+
+% ------------------------------------------------------------
+\section{Individuelle und gesellschaftliche Effekte und Forschungslücke}
+\label{sec:effekte}
+
+Die Forschung zu den Effekten algorithmischer Kuration ist uneindeutig. Einerseits werden Zusammenhänge zwischen algorithmisch kuratierten Plattformen und sozialen Vergleichsprozessen, beeinträchtigtem Wohlbefinden sowie problematischen Nutzungsmustern berichtet \parencite{katsiroumpa2025,vandeneijnden2016}. Andererseits zeigen groß angelegte Studien, dass Algorithmen zwar prägen, welche Inhalte gesehen werden, ohne dadurch zwangsläufig politische Einstellungen zu verändern \parencite{univie2023}.
+
+Ein Großteil der Befunde ist korrelativ oder vergleicht Plattformen, die sich gleichzeitig in Inhalten, Nutzerbasis und Oberfläche unterscheiden. Damit lässt sich der Effekt der Kurationslogik nicht von anderen Einflüssen trennen. Genau hier setzt diese Arbeit an: Ein Experiment, das die Kurationslogik bei ansonsten identischen Inhalten und identischer Oberfläche als einzige unabhängige Variable isoliert, kann zu dieser offenen Frage einen eigenständigen Beitrag leisten.
+
+\todo{Forschungslücke mit 2--3 experimentellen Studien schärfen (z.\,B. Studien, die chronologische und algorithmische Feeds direkt vergleichen). Suche in Google Scholar, ACM DL und arXiv. Preprint-Quellen kennzeichnen.}
+
+% ------------------------------------------------------------
+\section{Selbstbestimmungstheorie und Konstrukte des Nutzungserlebens}
+\label{sec:sdt}
+
+Die Selbstbestimmungstheorie \parencite{ryan2000} beschreibt Autonomie, Kompetenz und soziale Eingebundenheit als grundlegende psychologische Bedürfnisse. Autonomie bezeichnet das Erleben, das eigene Handeln selbst zu bestimmen. Sie eignet sich als zentrales Konstrukt dieser Arbeit, weil die Kurationslogik genau diese Kontrolle betrifft: Im chronologischen Nur-Follows-Feed folgt der Inhalt aus eigenen Entscheidungen, im algorithmischen Feed aus einem Modell des eigenen Verhaltens.
+
+Ergänzend werden zwei etablierte Instrumente herangezogen. Die \emph{Positive and Negative Affect Schedule} (PANAS) erfasst positiven und negativen Affekt \parencite{watson1988}. Die \emph{Social Media Disorder Scale} (SMDS) operationalisiert dysfunktionale Nutzungsmuster in Anlehnung an Kriterien suchtartigen Verhaltens \parencite{vandeneijnden2016}.
+
+% ------------------------------------------------------------
+\section{Algorithmusarme Gegenentwürfe}
+\label{sec:gegenentwuerfe}
+
+Parallel zur Dominanz algorithmischer Feeds haben sich algorithmusarme bzw. chronologische Alternativen etabliert, etwa dezentrale Plattformen wie Mastodon oder Bluesky \parencite{balduf2024,ermoshina2025}. Bluesky erlaubt es Nutzenden beispielsweise, zwischen verschiedenen Feeds zu wählen, und macht die Kurationslogik damit zu einer bewussten Entscheidung. Programmatisch formuliert das Slow-Media-Manifest Gegenpositionen zu einer auf Beschleunigung und Aufmerksamkeitsmaximierung ausgerichteten Mediennutzung \parencite{david2010}.
+
+\todo{Kurz einordnen, was diese Ansätze empirisch (nicht) zeigen. Das ist die Brücke zur eigenen Untersuchung.}

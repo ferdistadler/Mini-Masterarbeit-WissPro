@@ -1,0 +1,40 @@
+\chapter{Konzeption und prototypische Umsetzung}
+\label{ch:konzeption}
+
+% ------------------------------------------------------------
+\section{Anforderungen und Systemarchitektur}
+\label{sec:architektur}
+
+\todo{Funktionale Anforderungen (Accounts, Follow-Beziehungen, Posts, Feed) und nicht-funktionale Anforderungen (Datenschutz, Logging, Umschaltbarkeit der Bedingung) auflisten. Architekturdiagramm ergänzen (Frontend, Backend, Datenbank, Logging).}
+
+% ------------------------------------------------------------
+\section{UX-Konzept und Kernfunktionen}
+\label{sec:ux}
+
+\todo{Kernfunktionen und Screens beschreiben, ggf.\ Personas \parencite{lepzien2017} und menschzentrierte Gestaltung nach ISO~9241-210 \parencite{iso9241210} als Vorgehen nennen. Screenshots aus dem Prototyp einfügen.}
+
+% ------------------------------------------------------------
+\section{Die zwei Feed-Varianten als experimentelle Bedingung}
+\label{sec:varianten}
+
+Der Prototyp stellt zwei Feed-Varianten bereit, die sich ausschließlich in ihrer Kurationslogik unterscheiden (Abbildung~\ref{fig:design}). Inhalte, Oberfläche und Funktionsumfang sind in beiden Bedingungen identisch.
+
+\begin{itemize}
+  \item \textbf{CHR (chronologisch, nur Follows):} Es werden ausschließlich Beiträge aktiv gefolgter Accounts in umgekehrt chronologischer Reihenfolge angezeigt. Der Feed endet sichtbar, sobald alle neuen Beiträge gesehen wurden.
+  \item \textbf{ALG (algorithmisch rankend):} Dieselben Inhalte werden nach einer einfachen, geschätzten Interaktionswahrscheinlichkeit sortiert. Beim Erreichen des Endes wird automatisch nachgeladen.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{abbildungen/experimentdesign.pdf}
+  \caption[Experimentelles Design]{Experimentelles Design. UV: Kurationslogik (CHR vs.\ ALG); AV: Autonomie, Affekt, Nutzung, Inhaltszufriedenheit.}
+  \label{fig:design}
+\end{figure}
+
+\todo{Ranking-Funktion der ALG-Variante konkret angeben (z.\,B. gewichtete Summe aus Likes, Kommentaren und Aktualität). Begründen, warum ein einfaches Modell für die Isolation der UV genügt.}
+
+% ------------------------------------------------------------
+\section{Backend, Datenhaltung und Nutzungs-Logging}
+\label{sec:backend}
+
+\todo{Technologie-Stack, Datenmodell (Nutzer, Follows, Posts, Sessions) und Logging-Konzept (Sitzungsbeginn/-ende, Scrolltiefe, Zeitpunkte) beschreiben. Datenschutz: Pseudonymisierung, Einwilligung.}
