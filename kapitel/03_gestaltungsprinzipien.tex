@@ -1,34 +1,85 @@
 \chapter{Ableitung von Gestaltungsprinzipien}
 \label{ch:prinzipien}
 
-Dieses Kapitel beantwortet Teilfrage FF1. Aus jedem in Abschnitt~\ref{sec:mechanismen} beschriebenen Wirkmechanismus wird ein Gestaltungsprinzip abgeleitet, das den Mechanismus gezielt entschärft. Tabelle~\ref{tab:prinzipien} gibt einen Überblick.
+Dieses Kapitel beantwortet die erste Forschungsfrage: Welche Gestaltungsprinzipien lassen sich aus den in Kapitel~\ref{ch:theorie} beschriebenen Wirkmechanismen ableiten, und wie lassen sie sich in einer Plattform umsetzen? Es bildet damit die Brücke zwischen Theorie und Prototyp. Kapitel~\ref{ch:konzeption} greift die hier formulierten Prinzipien als Anforderungen auf.
+
+% ------------------------------------------------------------
+\section{Vorgehen der Ableitung}
+\label{sec:ableitung}
+
+Die Ableitung folgt einem einfachen, für jedes Prinzip gleichen Schema: Ausgangspunkt ist ein Wirkmechanismus aus Abschnitt~\ref{sec:mechanismen}, der eine intensive oder fremdbestimmte Nutzung begünstigt. Daraus wird ein Prinzip formuliert, das diesen Mechanismus gezielt abschwächt, und schließlich eine konkrete Umsetzung im Prototyp. Dieses Vorgehen lehnt sich an die menschzentrierte Gestaltung an, die Gestaltungsentscheidungen aus einem expliziten Verständnis der Nutzenden und ihres Nutzungskontexts begründet \parencite{iso9241210,cooper2014}. Anders als in der klassischen Usability-Perspektive ist das Gestaltungsziel hier jedoch nicht Effizienz, sondern ein selbstbestimmtes, begrenztes Nutzungserleben.
+
+Tabelle~\ref{tab:prinzipien} fasst die sechs Prinzipien zusammen. Die folgenden Abschnitte begründen sie einzeln.
 
 \begin{table}[htbp]
   \centering
   \small
   \caption{Vom Wirkmechanismus zum Gestaltungsprinzip}
   \label{tab:prinzipien}
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
     \textbf{Mechanismus} & \textbf{Gestaltungsprinzip} & \textbf{Umsetzung im Prototyp} \\
     \midrule
-    Variable Belohnung & Vorhersehbarkeit statt Überraschung & Chronologischer Feed; kein Pull-to-Refresh mit zufälligem Ergebnis \\
-    Aufmerksamkeits\-ökonomie & Erlösmodell entkoppelt von Verweildauer & [z.\,B. Abo- oder Genossenschaftsmodell skizzieren] \\
-    Infinite Scroll, Autoplay & Natürliche Haltepunkte & Explizites Feed-Ende (\enquote{Du bist auf dem neuesten Stand}); kein Autoplay \\
-    Push-Benach\-richtigungen & Nutzende bestimmen Unterbrechungen & Benachrichtigungen standardmäßig aus oder gebündelt \\
-    Sozialer Vergleich & Weniger Quantifizierung & [z.\,B. Like-Zahlen ausblenden] \\
-    Fremdbestimmte Kuration & Autonomie (SDT) & Nur Inhalte aktiv gefolgter Accounts \\
+    Fremdbestimmte Kuration & P1: Kuration durch die Nutzenden & Feed zeigt ausschließlich Beiträge aktiv gefolgter Accounts \\
+    Variable Belohnung & P2: Vorhersehbarkeit statt Überraschung & Chronologische Reihenfolge; Aktualisieren zeigt nur, ob es Neues gibt \\
+    Infinite Scroll, Autoplay & P3: Natürliche Haltepunkte & Explizites Feed-Ende; kein Autoplay \\
+    Push-Benach\-richtigungen & P4: Unterbrechungen in Nutzerhand & Benachrichtigungen standardmäßig aus, optional als tägliche Zusammenfassung \\
+    Sozialer Vergleich & P5: Weniger öffentliche Quantifizierung & Like-Zahlen nur für die Autor:innen sichtbar \\
+    Aufmerk\-samkeits\-ökonomie & P6: Erlös entkoppelt von Verweildauer & Abo-Modell als Rahmenbedingung (konzeptionell, nicht implementiert) \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\todo{Jedes Prinzip in 1--2 Absätzen begründen (Mechanismus $\rightarrow$ Prinzip $\rightarrow$ Umsetzung) und mit Literatur belegen. Wichtig: Im Experiment wird nur die Kurationslogik variiert (inkl. Feed-Ende vs.\ endloses Nachladen). Alle anderen Prinzipien gelten in beiden Bedingungen gleich.}
+% ------------------------------------------------------------
+\section{P1: Kuration durch die Nutzenden}
+\label{sec:p1}
 
-\section{Prinzip 1: [Titel]}
-\todo{Ausformulieren.}
+Im algorithmischen Feed entscheidet ein Modell des bisherigen Verhaltens darüber, welche Inhalte erscheinen. Die Selbstbestimmungstheorie beschreibt Autonomie als das Erleben, das eigene Handeln selbst zu verursachen und zu billigen \parencite{ryan2000}. Ein Feed, dessen Zusammensetzung sich aus nicht nachvollziehbaren Vorhersagen ergibt, schwächt genau dieses Erleben: Die Nutzenden wählen nicht mehr aus, sie bekommen ausgewählt.
 
-\section{Prinzip 2: [Titel]}
-\todo{Ausformulieren.}
+Das erste Prinzip legt die Kuration deshalb vollständig in die Hand der Nutzenden. Der Feed enthält ausschließlich Beiträge von Accounts, denen aktiv gefolgt wird; empfohlene Beiträge fremder Accounts werden nicht eingestreut. Dass ein solcher Ansatz praktikabel ist, zeigen dezentrale Plattformen wie Bluesky, auf denen Nutzende die Logik ihres Feeds selbst wählen können \parencite{balduf2024}. P1 ist das zentrale Prinzip dieser Arbeit und zugleich die unabhängige Variable des Experiments.
 
+% ------------------------------------------------------------
+\section{P2: Vorhersehbarkeit statt Überraschung}
+\label{sec:p2}
+
+Nach \textcite{skinner2014} sind Verhaltensweisen besonders löschungsresistent, wenn sie in unregelmäßigen, nicht vorhersehbaren Abständen belohnt werden. Das Aktualisieren eines algorithmischen Feeds folgt diesem Muster: Ob ein neuer, als interessant prognostizierter Beitrag erscheint, ist offen, und gerade diese Ungewissheit lädt zum wiederholten Nachsehen ein.
+
+Das zweite Prinzip setzt dem eine vorhersehbare Ordnung entgegen. Der Feed ist streng chronologisch sortiert, sodass sich aus der eigenen Follow-Liste und der Uhrzeit ableiten lässt, was zu sehen sein wird. Eine Aktualisierung zeigt lediglich an, ob seit dem letzten Besuch neue Beiträge vorliegen, und wie viele. Die Belohnung wird damit nicht abgeschafft, aber berechenbar.
+
+% ------------------------------------------------------------
+\section{P3: Natürliche Haltepunkte}
+\label{sec:p3}
+
+Endloses Nachladen und automatisch startende Videos entfernen die Momente, an denen Nutzende sich bewusst für ein Ende der Nutzung entscheiden könnten. Der \textcite{vzbv2025} ordnet solche Elemente den manipulativen Gestaltungsmustern zu, weil sie die Nutzungsdauer verlängern, ohne dass dies einer bewussten Entscheidung entspricht.
+
+Das dritte Prinzip führt solche Haltepunkte wieder ein. Ist der Feed bis zum zuletzt gesehenen Beitrag durchgescrollt, erscheint ein deutlich gestalteter Abschluss mit dem Hinweis, dass alle neuen Beiträge gesehen wurden. Ältere Beiträge lassen sich nur durch eine bewusste Aktion laden. Videos starten nicht automatisch. Weil ein chronologischer Nur-Follows-Feed von Natur aus endlich ist, ist P3 eng mit P1 verknüpft; im Experiment werden beide deshalb gemeinsam variiert (Abschnitt~\ref{sec:zusammenfassung-prinzipien}).
+
+% ------------------------------------------------------------
+\section{P4: Unterbrechungen in Nutzerhand}
+\label{sec:p4}
+
+Push-Benachrichtigungen holen Nutzende von außen auf die Plattform zurück. Der Anlass der Nutzung liegt dann nicht beim Menschen, sondern bei der Plattform, die über Zeitpunkt und Häufigkeit der Unterbrechung bestimmt \parencite{vzbv2025}. Aus Sicht der Selbstbestimmungstheorie handelt es sich um eine externe Steuerung des Verhaltens, die dem Autonomieerleben entgegensteht \parencite{ryan2000}.
+
+Das vierte Prinzip kehrt diese Voreinstellung um. Benachrichtigungen sind standardmäßig deaktiviert. Wer informiert werden möchte, kann eine tägliche Zusammenfassung zu einer selbst gewählten Uhrzeit aktivieren; Einzelbenachrichtigungen in Echtzeit sind nur für direkte Nachrichten vorgesehen.
+
+% ------------------------------------------------------------
+\section{P5: Weniger öffentliche Quantifizierung}
+\label{sec:p5}
+
+Öffentlich sichtbare Kennzahlen wie Like- und Follower-Zahlen machen soziale Anerkennung messbar und vergleichbar. Sie begünstigen damit Aufwärtsvergleiche mit anderen, die nach Abschnitt~\ref{sec:mechanismen} das Wohlbefinden beeinträchtigen können. Studien zu problematischer Nutzung kurzvideobasierter Plattformen berichten in diesem Zusammenhang Zusammenhänge mit geringerem Selbstwert \parencite{katsiroumpa2025}.
+
+Das fünfte Prinzip reduziert deshalb die öffentliche Quantifizierung. Reaktionen auf einen Beitrag bleiben möglich, ihre Anzahl sehen jedoch nur die Autor:innen selbst. Follower-Zahlen werden auf Profilen nicht angezeigt.
+
+% ------------------------------------------------------------
+\section{P6: Erlös entkoppelt von Verweildauer}
+\label{sec:p6}
+
+Die Prinzipien P1 bis P5 senken tendenziell die Verweildauer. Für eine werbefinanzierte Plattform wäre das ein wirtschaftlicher Nachteil, weil ihr Ertrag an die verkaufte Aufmerksamkeit gekoppelt ist \parencite{jackson2025}. Ein Plattformdesign, das auf begrenzte Nutzung zielt, ist daher nur dann stabil, wenn auch das Erlösmodell nicht von der Nutzungsdauer abhängt. Ähnliche Gegenpositionen zu einer auf Beschleunigung ausgerichteten Mediennutzung formuliert das Slow-Media-Manifest \parencite{david2010}.
+
+Das sechste Prinzip ist deshalb keine Funktion des Prototyps, sondern eine Rahmenbedingung: Die Plattform wird als abonnementfinanziert konzipiert, sodass ihr Ertrag von der Zahl der zahlenden Mitglieder abhängt, nicht von der Zeit, die sie auf der Plattform verbringen. Das Erlösmodell wird in dieser Arbeit nur skizziert und nicht empirisch untersucht.
+
+% ------------------------------------------------------------
 \section{Zusammenfassung}
-\todo{Kurzes Fazit: welche Prinzipien in den Prototyp eingehen und welche davon experimentell variiert werden.}
+\label{sec:zusammenfassung-prinzipien}
+
+Aus den Wirkmechanismen des Theoriekapitels wurden sechs Gestaltungsprinzipien abgeleitet. P2, P4 und P5 gehen in beiden Varianten des Prototyps gleichermaßen ein und bleiben im Experiment konstant. P6 ist eine konzeptionelle Rahmenbedingung ohne Entsprechung im Prototyp. Experimentell variiert wird allein die Kurationslogik: In der chronologischen Bedingung (CHR) gelten P1 und das damit verbundene Feed-Ende aus P3, in der algorithmischen Bedingung (ALG) werden Beiträge nach prognostizierter Interaktion gerankt und fortlaufend nachgeladen. Kapitel~\ref{ch:konzeption} beschreibt, wie diese beiden Varianten bei ansonsten identischer Oberfläche umgesetzt werden.
